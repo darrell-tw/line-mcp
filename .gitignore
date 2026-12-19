@@ -1,0 +1,6 @@
+.dev.vars
+.wrangler/
+node_modules/
+.mcp-token
+wrangler.darrell.toml
+docs/

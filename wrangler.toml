@@ -1,0 +1,25 @@
+name = "line-mcp"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "line-mcp"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[triggers]
+crons = ["17 19 * * *"]
+
+[vars]
+# all = wake the agent for every message; addressed = only 1:1 chats and @mentions
+WAKE_FILTER = "addressed"
+# raw = forward the LINE body unchanged (same as line-relay); notify = short "new messages" note
+WAKE_MODE = "notify"
+RETENTION_DAYS = "14"
+
+# Secrets (set with `wrangler secret put <NAME>`, never commit values):
+#   MCP_TOKEN                  bearer token that an agent must send to /mcp
+#   LINE_CHANNEL_SECRET        LINE Developers Console > channel > Basic settings
+#   LINE_CHANNEL_ACCESS_TOKEN  LINE Developers Console > channel > Messaging API
+#   WAKE_URL                   optional: agent webhook to call when messages arrive
+#   WAKE_AUTH                  optional: full Authorization header value for WAKE_URL

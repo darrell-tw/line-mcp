@@ -1,0 +1,38 @@
+{
+  "name": "line-mcp",
+  "version": "0.2.0",
+  "private": true,
+  "description": "LINE inbox + MCP server on one Cloudflare Worker, for AI agents.",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev --port 8787 --local",
+    "test": "node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  },
+  "cloudflare": {
+    "label": "LINE MCP for AI agents",
+    "products": [
+      "Workers",
+      "D1"
+    ],
+    "bindings": {
+      "LINE_CHANNEL_SECRET": {
+        "description": "LINE Developers Console > your channel > Basic settings > Channel secret."
+      },
+      "LINE_CHANNEL_ACCESS_TOKEN": {
+        "description": "LINE Developers Console > your channel > Messaging API > Channel access token (press Issue)."
+      },
+      "MCP_TOKEN": {
+        "description": "The password that your AI agent sends to /mcp. Paste the one that your LINE helper bot gave you in the chat. No bot yet: type 30 or more random letters and digits."
+      },
+      "WAKE_URL": {
+        "description": "Optional. Webhook URL of your agent (for Grok Bot: the routine's webhook URL). You can add it after deployment."
+      },
+      "WAKE_AUTH": {
+        "description": "Optional. Full Authorization header value for WAKE_URL, for example `Bearer xxxx`."
+      }
+    }
+  }
+}
