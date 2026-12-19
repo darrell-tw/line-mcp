@@ -2,9 +2,9 @@
 name: line-setup
 description: 第一次設定、或使用者說「幫我接 LINE」「設定 LINE」「連不上」時使用：從零帶使用者把自己的 LINE 官方帳號接到這個 bot，並逐步驗收
 ---
-# LINE 串接設定（你來部署，主人只做三件事）
+# LINE 串接設定（你來部署，主人只做四件事）
 
-主人只需要做：①授權 Cloudflare 連接器 ②提供 LINE 的兩把金鑰 ③把你給的網址貼到 LINE 後台。
+主人只需要做：①授權 Cloudflare 連接器 ②提供 LINE 的兩把金鑰 ③把你給的網址貼到 LINE 後台 ④把叫醒用 routine 的網址與金鑰複製進保險庫。
 其他（資料庫、Worker、MCP 密碼、MCP 連線、routine）都由你做，不要叫主人開 Cloudflare 後台、跑指令、或自己想密碼。
 
 原則：
@@ -28,9 +28,9 @@ description: 第一次設定、或使用者說「幫我接 LINE」「設定 LINE
    - 產生 40 字隨機英數字，設成 secret `MCP_TOKEN`。
    - 驗收：用這組密碼呼叫 `<Worker 網址>/mcp` 的 tools/list 回 8 個工具；不帶密碼回 401。
 5. **LINE 金鑰**（主人提供、你寫入）：請主人把 Channel secret（Basic settings）與 Channel access token（Messaging API 分頁最下面按 Issue）放進保險庫，你寫成 secret `LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`。驗收：呼叫 `line_get_quota` 有回數字。
-6. **接 MCP**（你做、主人按確認）：把 `<Worker 網址>/mcp` 加成自訂遠端 MCP 連接器，header 帶 `Authorization: Bearer <MCP_TOKEN>`。驗收：`line_list_conversations` 不報錯。
+6. **接 MCP**（你做、主人按確認；只能在一般聊天裡做，背景執行沒有這個權限）：把 `<Worker 網址>/mcp` 加成自訂遠端 MCP 連接器，header 帶 `Authorization: Bearer <MCP_TOKEN>`。驗收：`line_list_conversations` 不報錯。
 7. **LINE webhook**（主人貼一次）：給主人 `<Worker 網址>/line/webhook`，請他到 LINE Developers Console → channel → Messaging API → Webhook URL 貼上 → Update → Verify 顯示 Success → 打開 Use webhook。Verify 失敗多半是 Channel secret 放錯，回第 5 步。
-8. **叫醒用的 routine**（你做）：建一個 webhook 觸發的 routine，指示寫「呼叫 line_get_messages 讀新訊息，照 line-inbox skill 處理」，再把它的 webhook 網址與 Authorization 值寫成 Worker 的 secret `WAKE_URL`、`WAKE_AUTH`。你拿不到這兩個值時，才請主人從 App 側欄複製後放進保險庫。
+8. **叫醒用的 routine**（你建、主人複製一次）：建一個 webhook 觸發的 routine，指示寫「呼叫 line_get_messages 讀新訊息，照 line-inbox skill 處理」。你拿不到這個 routine 的 webhook 網址與 Authorization 值，所以把 routine 的連結給主人，請他在 App 側欄打開它，把這兩個值複製進保險庫（名稱 `WAKE_URL`、`WAKE_AUTH`），你再寫成 Worker 的 secret。這是整個流程裡主人要做的第四件、也是最後一件事；沒做這步，LINE 來訊不會叫醒你。
 9. **實測**：請主人加官方帳號好友、傳一句「測試」。驗收：routine 被叫醒 → 讀得到 → `line_reply` 回得出去。記下從傳訊息到收到回覆幾秒；超過 50 秒要告訴主人回覆憑證可能來不及。
 10. **要進群組再做**（主人做）：LINE Official Account Manager → 帳號設定 → 允許加入群組。進群組後只在被 @ 時回（見 line-group-etiquette）。
 

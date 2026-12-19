@@ -15,11 +15,12 @@ LINE  ◀──回覆／推播──  Worker  ◀──MCP 工具─────
 
 ## 最簡單的用法：讓 bot 幫你裝
 
-把「LINE 小幫手」這個 Grok Bot 範本加進你的 Grok Bot，跟它說「幫我接 LINE」。你只要做三件事：
+把「LINE 小幫手」這個 Grok Bot 範本加進你的 Grok Bot，跟它說「幫我接 LINE」。你只要做四件事：
 
 1. 按同意，授權它用你的 Cloudflare。
 2. 把 LINE 的 Channel secret 與 Channel access token 放進保險庫。
 3. 把它給你的網址貼到 LINE Developers Console 的 Webhook URL，按 Verify。
+4. 把它建好的叫醒用 routine 的網址與金鑰，從 App 側欄複製進保險庫。
 
 bot 的說明與 8 個 skill 在 [`bot-template/`](bot-template/)。
 
