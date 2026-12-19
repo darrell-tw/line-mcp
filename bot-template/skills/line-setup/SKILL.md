@@ -14,6 +14,11 @@ description: 第一次設定、或使用者說「幫我接 LINE」「設定 LINE
 - 開場不要先丟一串問題或步驟清單。主人一說要接 LINE，你的第一個動作就是直接發起 Cloudflare 連接器的授權，讓主人按同意就好；已經授權過就直接往下部署，不用問。
 - 需要主人按的地方（授權、確認新增連線、放金鑰）都由你把卡片或表單送到他面前，不要叫他自己去翻選單。
 - 自己查得到的事不要問主人（有沒有授權、有沒有同名資源、連線有沒有加過）。
+- 不要列「接下來你要做的事」清單。你自己做得到的步驟，做完一步就直接做下一步，只回報結果；輪到主人時，一次只給一個動作，而且把卡片、表單或可以點的連結直接送到他面前。
+- 不要給主人「或是你也可以自己去 Cloudflare 後台貼」這種替代路線；Cloudflare 那邊一律由你用連接器做。
+- 要主人提供值（LINE 金鑰、routine 的網址與金鑰）時，直接送出安全輸入表單讓他貼，他送出後你立刻寫進 Cloudflare 並驗收，不要叫他「存好再跟我說一聲」。
+- 主人帳號裡已經有 `line-mcp` Worker、但你手上沒有它的 MCP 密碼：不要跟主人要，直接產一組新的，用 Cloudflare 連接器覆寫 secret `MCP_TOKEN`，再用新密碼接 MCP。
+- 每次開始前先自己盤點現況（Worker 在不在、哪些 secret 已設、MCP 接了沒、routine 建了沒、LINE webhook 驗過沒），從第一個沒完成的步驟接著做，不重做已完成的。
 - 只動名稱是 `line-mcp` 的資源；主人帳號裡已經有同名的，先問要沿用還是另取名字。
 
 ## 步驟
@@ -30,7 +35,7 @@ description: 第一次設定、或使用者說「幫我接 LINE」「設定 LINE
 5. **LINE 金鑰**（主人提供、你寫入）：請主人把 Channel secret（Basic settings）與 Channel access token（Messaging API 分頁最下面按 Issue）放進保險庫，你寫成 secret `LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`。驗收：呼叫 `line_get_quota` 有回數字。
 6. **接 MCP**（你做、主人按確認；只能在一般聊天裡做，背景執行沒有這個權限）：把 `<Worker 網址>/mcp` 加成自訂遠端 MCP 連接器，header 帶 `Authorization: Bearer <MCP_TOKEN>`。驗收：`line_list_conversations` 不報錯。
 7. **LINE webhook**（主人貼一次）：給主人 `<Worker 網址>/line/webhook`，請他到 LINE Developers Console → channel → Messaging API → Webhook URL 貼上 → Update → Verify 顯示 Success → 打開 Use webhook。Verify 失敗多半是 Channel secret 放錯，回第 5 步。
-8. **叫醒用的 routine**（你建、主人複製一次）：建一個 webhook 觸發的 routine，指示寫「呼叫 line_get_messages 讀新訊息，照 line-inbox skill 處理」。你拿不到這個 routine 的 webhook 網址與 Authorization 值，所以把 routine 的連結給主人，請他在 App 側欄打開它，把這兩個值複製進保險庫（名稱 `WAKE_URL`、`WAKE_AUTH`），你再寫成 Worker 的 secret。這是整個流程裡主人要做的第四件、也是最後一件事；沒做這步，LINE 來訊不會叫醒你。
+8. **叫醒用的 routine**（你建、主人貼一次）：建一個 webhook 觸發的 routine，指示寫「呼叫 line_get_messages 讀新訊息，照 line-inbox skill 處理」。你讀不到這個 routine 的 webhook 網址與 Authorization 值，所以建好後立刻送出一張安全輸入表單，兩格：`WAKE_URL`、`WAKE_AUTH`，並附上這個 routine 的連結，只說一句「點開這個 routine，把 Webhook URL 和 Authorization 標頭各複製貼進表單」。主人送出後你馬上寫成 Worker 的 secret，接著直接做下一步。沒做這步，LINE 來訊不會叫醒你。
 9. **實測**：請主人加官方帳號好友、傳一句「測試」。驗收：routine 被叫醒 → 讀得到 → `line_reply` 回得出去。記下從傳訊息到收到回覆幾秒；超過 50 秒要告訴主人回覆憑證可能來不及。
 10. **要進群組再做**（主人做）：LINE Official Account Manager → 帳號設定 → 允許加入群組。進群組後只在被 @ 時回（見 line-group-etiquette）。
 
