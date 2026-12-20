@@ -46,6 +46,16 @@ async function ensureSchema(env) {
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 
+// WAKE_AUTH is the Authorization header *value* (for example `Bearer <token>`).
+// People often paste the whole header line from a copy button; strip that prefix
+// so the wake request does not send `Authorization: Authorization: Bearer …`.
+export function normalizeWakeAuth(value) {
+  if (typeof value !== "string") return "";
+  let auth = value.trim();
+  if (/^authorization:\s*/i.test(auth)) auth = auth.replace(/^authorization:\s*/i, "").trim();
+  return auth;
+}
+
 function safeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
   let diff = 0;
@@ -180,12 +190,13 @@ async function handleWebhook(request, env, ctx) {
           source: "line-mcp", new_messages: stored, addressed,
           hint: "Call the MCP tool line_get_messages, then answer with line_reply.",
         });
+    const wakeAuth = normalizeWakeAuth(env.WAKE_AUTH);
     ctx.waitUntil(
       fetch(env.WAKE_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(env.WAKE_AUTH ? { "Authorization": env.WAKE_AUTH } : {}),
+          ...(wakeAuth ? { "Authorization": wakeAuth } : {}),
         },
         body: wakeBody,
       }).then((res) => {

@@ -35,7 +35,7 @@ description: 第一次設定、或使用者說「幫我接 LINE」「設定 LINE
 5. **LINE 金鑰**（主人提供、你寫入）：請主人把 Channel secret（Basic settings）與 Channel access token（Messaging API 分頁最下面按 Issue）放進保險庫，你寫成 secret `LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`。驗收：呼叫 `line_get_quota` 有回數字。
 6. **接 MCP**（你做、主人按確認；只能在一般聊天裡做，背景執行沒有這個權限）：把 `<Worker 網址>/mcp` 加成自訂遠端 MCP 連接器，header 帶 `Authorization: Bearer <MCP_TOKEN>`。驗收：`line_list_conversations` 不報錯。
 7. **LINE webhook**（主人貼一次）：給主人 `<Worker 網址>/line/webhook`，請他到 LINE Developers Console → channel → Messaging API → Webhook URL 貼上 → Update → Verify 顯示 Success → 打開 Use webhook。Verify 失敗多半是 Channel secret 放錯，回第 5 步。
-8. **叫醒用的 routine**（你建、主人貼一次）：建一個 webhook 觸發的 routine，指示寫「呼叫 line_get_messages 讀新訊息，照 line-inbox skill 處理」。你讀不到這個 routine 的 webhook 網址與 Authorization 值，所以建好後立刻送出一張安全輸入表單，兩格：`WAKE_URL`、`WAKE_AUTH`，並附上這個 routine 的連結，只說一句「點開這個 routine，把 Webhook URL 和 Authorization 標頭各複製貼進表單」。主人送出後你馬上寫成 Worker 的 secret，接著直接做下一步。沒做這步，LINE 來訊不會叫醒你。
+8. **叫醒用的 routine**（你建、主人貼一次）：建一個 webhook 觸發的 routine，指示寫「呼叫 line_get_messages 讀新訊息，照 line-inbox skill 處理」。你讀不到這個 routine 的 webhook 網址與 Authorization 值，所以建好後立刻送出一張安全輸入表單，兩格：`WAKE_URL`、`WAKE_AUTH`，並附上這個 routine 的連結，只說一句「點開這個 routine，把 Webhook URL 和 Authorization 的值（例如 `Bearer …`）各複製貼進表單；若複製到整行 `Authorization: Bearer …` 也可以」。主人送出後你馬上寫成 Worker 的 secret，接著直接做下一步。沒做這步，LINE 來訊不會叫醒你。
 9. **實測**：請主人加官方帳號好友、傳一句「測試」。驗收：routine 被叫醒 → 讀得到 → `line_reply` 回得出去。記下從傳訊息到收到回覆幾秒；超過 50 秒要告訴主人回覆憑證可能來不及。
 10. **要進群組再做**（主人做）：LINE Official Account Manager → 帳號設定 → 允許加入群組。進群組後只在被 @ 時回（見 line-group-etiquette）。
 
