@@ -35,7 +35,7 @@ bot 的說明與 8 個 skill 在 [`bot-template/`](bot-template/)。
 | `LINE_CHANNEL_SECRET` | LINE Developers Console → channel → Basic settings |
 | `LINE_CHANNEL_ACCESS_TOKEN` | 同一個 channel → Messaging API 分頁最下面按 Issue |
 | `MCP_TOKEN` | AI 助理連線用的密碼，30 字以上的隨機英數字 |
-| `WAKE_URL`、`WAKE_AUTH` | 選填：助理的 webhook 網址與完整 Authorization 值 |
+| `WAKE_URL`、`WAKE_AUTH` | 選填：助理的 webhook 網址，以及 Authorization 的值（例如 `Bearer …`）。若貼成整行 `Authorization: Bearer …`，Worker 會去掉開頭的標頭名稱 |
 
 部署完：
 
@@ -77,6 +77,7 @@ bot 的說明與 8 個 skill 在 [`bot-template/`](bot-template/)。
 
 ```
 npm install
+npm test                                  # WAKE_AUTH 正規化的單元測試
 npx wrangler dev --port 8787 --local     # 需要 .dev.vars，見 test/e2e.mjs 開頭的測試值
 node test/mock.mjs /tmp/mock.log          # 假的 LINE 伺服器
 node test/e2e.mjs /tmp/mock.log
