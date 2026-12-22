@@ -35,7 +35,7 @@ bot 的說明與 8 個 skill 在 [`bot-template/`](bot-template/)。
 | `LINE_CHANNEL_SECRET` | LINE Developers Console → channel → Basic settings |
 | `LINE_CHANNEL_ACCESS_TOKEN` | 同一個 channel → Messaging API 分頁最下面按 Issue |
 | `MCP_TOKEN` | AI 助理連線用的密碼，30 字以上的隨機英數字 |
-| `WAKE_URL`、`WAKE_AUTH` | 選填：助理的 webhook 網址，以及 Authorization 的值（例如 `Bearer …`）。若貼成整行 `Authorization: Bearer …`，Worker 會去掉開頭的標頭名稱 |
+| `WAKE_URL`、`WAKE_AUTH` | 選填：助理的 webhook 網址，以及 Authorization 的值（例如 `Bearer …`）。只貼金鑰也可以，Worker 會自動加上 `Bearer `。若貼成整行 `Authorization: Bearer …`，Worker 會去掉開頭的標頭名稱 |
 
 部署完：
 

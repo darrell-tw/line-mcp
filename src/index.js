@@ -53,6 +53,8 @@ export function normalizeWakeAuth(value) {
   if (typeof value !== "string") return "";
   let auth = value.trim();
   if (/^authorization:\s*/i.test(auth)) auth = auth.replace(/^authorization:\s*/i, "").trim();
+  // A bare key (no scheme) is the common case: add the Bearer scheme for the user.
+  if (auth && !/\s/.test(auth)) auth = `Bearer ${auth}`;
   return auth;
 }
 
