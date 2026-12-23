@@ -10,6 +10,12 @@ database_id = "00000000-0000-0000-0000-000000000000"
 [triggers]
 crons = ["17 19 * * *"]
 
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+
 [vars]
 # all = wake the agent for every message; addressed = only 1:1 chats and @mentions
 WAKE_FILTER = "addressed"
@@ -22,4 +28,4 @@ RETENTION_DAYS = "14"
 #   LINE_CHANNEL_SECRET        LINE Developers Console > channel > Basic settings
 #   LINE_CHANNEL_ACCESS_TOKEN  LINE Developers Console > channel > Messaging API
 #   WAKE_URL                   optional: agent webhook to call when messages arrive
-#   WAKE_AUTH                  optional: Authorization header value for WAKE_URL (e.g. Bearer xxxx; a pasted "Authorization: …" line is stripped)
+#   WAKE_AUTH                  optional: Authorization header value for WAKE_URL (bare key is accepted; a pasted "Authorization: …" line is stripped)

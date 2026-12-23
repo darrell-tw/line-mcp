@@ -6,7 +6,7 @@
   "scripts": {
     "deploy": "wrangler deploy",
     "dev": "wrangler dev --port 8787 --local",
-    "test": "node test/wake-auth.test.mjs",
+    "test": "node test/wake-auth.test.mjs && node test/setup-check.test.mjs",
     "test:e2e": "node test/e2e.mjs"
   },
   "devDependencies": {
@@ -32,7 +32,7 @@
         "description": "Optional. Webhook URL of your agent (for Grok Bot: the routine's webhook URL). You can add it after deployment."
       },
       "WAKE_AUTH": {
-        "description": "Optional. Authorization header value for WAKE_URL, for example `Bearer xxxx`. A pasted `Authorization: Bearer xxxx` line is accepted; the header name is stripped."
+        "description": "Optional. Authorization header value for WAKE_URL. A bare key is accepted; the Worker adds `Bearer `. A pasted `Authorization: Bearer xxxx` line is also accepted."
       }
     }
   }

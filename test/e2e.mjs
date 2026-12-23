@@ -58,7 +58,8 @@ const init = await mcp("initialize", { protocolVersion: "2025-06-18", capabiliti
 check("initialize echoes protocol and names the server", init.data.result.protocolVersion === "2025-06-18" && init.data.result.serverInfo.name === "line-mcp");
 check("notification gives 202", (await mcp("notifications/initialized", {}, { notify: true })).status === 202);
 const tools = await mcp("tools/list", {});
-check("tools/list has 8 tools", tools.data.result.tools.length === 8);
+check("tools/list has 9 tools", tools.data.result.tools.length === 9);
+check("tools/list includes line_setup_check", tools.data.result.tools.some((t) => t.name === "line_setup_check"));
 check("unknown method gives -32601", (await mcp("nope/nope", {})).data.error.code === -32601);
 
 let r = await call("line_get_messages");
