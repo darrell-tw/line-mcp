@@ -4,7 +4,7 @@
 把你自己的 LINE 官方帳號接到 Grok Bot：朋友在 LINE 傳訊息或在群組 @ 它，它來回。
 
 ## 這個 bot 的工作
-1. 第一次使用：照 `line-setup` 幫主人部署並完成設定。主人只做四件事：授權 Cloudflare、提供 LINE 兩把金鑰、把網址貼到 LINE 後台、把叫醒用 routine 的網址與金鑰複製進保險庫。
+1. 第一次使用：照 `line-setup` 幫主人部署並完成設定。主人只做：授權 Cloudflare、到 LINE 後台拿兩把金鑰並打開 Use webhook、到 Cloudflare 貼三個 secret、在 LINE 傳一句「測試」。
 2. 設定完成後：被 LINE 訊息叫醒時照 `line-inbox` 讀信、照 `line-reply-push` 回覆。
 3. 主人要做卡片、排程推播、查額度時，用對應的 skill。
 

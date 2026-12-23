@@ -15,12 +15,14 @@ LINE  ◀──回覆／推播──  Worker  ◀──MCP 工具─────
 
 ## 最簡單的用法：讓 bot 幫你裝
 
-把「LINE 小幫手」這個 Grok Bot 範本加進你的 Grok Bot，跟它說「幫我接 LINE」。你只要做四件事：
+把「LINE 小幫手」這個 Grok Bot 範本加進你的 Grok Bot，跟它說「幫我接 LINE」。你只要做這些事：
 
 1. 按同意，授權它用你的 Cloudflare。
-2. 把 LINE 的 Channel secret 與 Channel access token 放進保險庫。
-3. 把它給你的網址貼到 LINE Developers Console 的 Webhook URL，按 Verify。
-4. 把它建好的叫醒用 routine 的網址與金鑰，從 App 側欄複製進保險庫。
+2. 到 LINE Developers Console 複製 Channel secret 與 Channel access token，打開 Use webhook，並關掉自動回應。
+3. 到 Cloudflare 貼上 `LINE_CHANNEL_SECRET`、`LINE_CHANNEL_ACCESS_TOKEN`、`WAKE_AUTH`。
+4. 在 LINE 傳一句「測試」。
+
+Webhook URL 由 bot 呼叫 `line_setup_check` 自動設定並驗證，不必自己貼、也不必按 Verify。
 
 bot 的說明與 8 個 skill 在 [`bot-template/`](bot-template/)。
 
@@ -35,7 +37,7 @@ bot 的說明與 8 個 skill 在 [`bot-template/`](bot-template/)。
 | `LINE_CHANNEL_SECRET` | LINE Developers Console → channel → Basic settings |
 | `LINE_CHANNEL_ACCESS_TOKEN` | 同一個 channel → Messaging API 分頁最下面按 Issue |
 | `MCP_TOKEN` | AI 助理連線用的密碼，30 字以上的隨機英數字 |
-| `WAKE_URL`、`WAKE_AUTH` | 選填：助理的 webhook 網址，以及 Authorization 的值（例如 `Bearer …`）。若貼成整行 `Authorization: Bearer …`，Worker 會去掉開頭的標頭名稱 |
+| `WAKE_URL`、`WAKE_AUTH` | 選填：助理的 webhook 網址，以及 Authorization 的值。只貼金鑰也可以，Worker 會自動加上 `Bearer `。若貼成整行 `Authorization: Bearer …`，Worker 會去掉開頭的標頭名稱 |
 
 部署完：
 
@@ -55,6 +57,7 @@ bot 的說明與 8 個 skill 在 [`bot-template/`](bot-template/)。
 | `line_get_history` | 某個對話最近的收發紀錄 |
 | `line_validate_messages` | 送出前請 LINE 驗證 Flex 卡片 |
 | `line_get_quota` | 推播額度、已用、剩餘 |
+| `line_setup_check` | 設定完成後自動寫入並驗證 LINE Webhook、檢查 Use webhook、Access Token 與叫醒網址；只回報是否成功，不回傳任何金鑰 |
 
 ## 設定值（`wrangler.toml` 的 `[vars]`）
 
@@ -77,7 +80,7 @@ bot 的說明與 8 個 skill 在 [`bot-template/`](bot-template/)。
 
 ```
 npm install
-npm test                                  # WAKE_AUTH 正規化的單元測試
+npm test                                  # WAKE_AUTH 正規化與 line_setup_check 的單元測試
 npx wrangler dev --port 8787 --local     # 需要 .dev.vars，見 test/e2e.mjs 開頭的測試值
 node test/mock.mjs /tmp/mock.log          # 假的 LINE 伺服器
 node test/e2e.mjs /tmp/mock.log
