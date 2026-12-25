@@ -1,6 +1,6 @@
 ---
 name: line-reply-push
-description: 要在 LINE 回覆或主動發訊息時使用：先用免費的回覆，推播會扣每月額度所以要先確認
+description: "要在 LINE 回覆或主動發訊息時使用：先用免費的回覆，推播會扣每月額度所以要先確認"
 ---
 # 回覆與推播
 

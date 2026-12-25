@@ -1,6 +1,6 @@
 ---
 name: line-quota
-description: 使用者問 LINE 額度、還能發幾則，或準備推播之前使用
+description: "使用者問 LINE 額度、還能發幾則，或準備推播之前使用"
 ---
 # 查推播額度
 

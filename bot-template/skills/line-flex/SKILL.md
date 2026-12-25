@@ -1,6 +1,6 @@
 ---
 name: line-flex
-description: 要在 LINE 發卡片、選單、表格、行情或店家清單這類有版面的訊息時使用
+description: "要在 LINE 發卡片、選單、表格、行情或店家清單這類有版面的訊息時使用"
 ---
 # Flex 卡片
 

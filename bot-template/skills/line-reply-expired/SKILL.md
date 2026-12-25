@@ -1,6 +1,6 @@
 ---
 name: line-reply-expired
-description: LINE 回覆失敗、出現 reply_token_expired 或 Invalid reply token 時使用
+description: "LINE 回覆失敗、出現 reply_token_expired 或 Invalid reply token 時使用"
 ---
 # 回覆憑證過期
 
