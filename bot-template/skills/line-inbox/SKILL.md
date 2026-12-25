@@ -1,6 +1,6 @@
 ---
 name: line-inbox
-description: 被 LINE webhook 叫醒、或使用者問「LINE 有沒有新訊息」時使用：讀信箱、決定要不要回、處理完標記
+description: "被 LINE webhook 叫醒、或使用者問「LINE 有沒有新訊息」時使用：讀信箱、決定要不要回、處理完標記"
 ---
 # 讀 LINE 信箱
 

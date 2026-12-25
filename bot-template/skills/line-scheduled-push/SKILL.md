@@ -1,6 +1,6 @@
 ---
 name: line-scheduled-push
-description: 要建立定時發到 LINE 的提醒、每日報告、行情推播時使用
+description: "要建立定時發到 LINE 的提醒、每日報告、行情推播時使用"
 ---
 # 排程推播
 
